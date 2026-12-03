@@ -357,3 +357,38 @@ code, pre, .font-mono {
 .arch-node:hover {
   transform: scale(1.04) translateY(-3px);
 }
+
+/* Mode Toggle: Default vs All-Departments (/all or ?all) */
+.all-only {
+  display: none !important;
+}
+
+html.mode-all .default-only {
+  display: none !important;
+}
+
+html.mode-all .all-only {
+  display: block !important;
+}
+
+html.mode-all .all-only-flex {
+  display: flex !important;
+}
+
+html.mode-all .all-only-inline-flex {
+  display: inline-flex !important;
+}
+
+html.mode-all .all-only-grid {
+  display: grid !important;
+}
+
+.all-only-flex,
+.all-only-inline-flex,
+.all-only-grid {
+  display: none !important;
+}
+
+html.mode-all [data-tab="marketing"] {
+  order: 99;
+}

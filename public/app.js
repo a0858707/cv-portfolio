@@ -179,12 +179,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Handle URL hash on load
+  // Handle URL hash or All-Departments mode on load
+  const isAllMode = document.documentElement.classList.contains('mode-all');
+  if (isAllMode) {
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        'Portfolio of Alexander Bogolepov — Enterprise RevOps, Systems Integration & Cross-Department Automation Architect across CRM/CDP, FinTech, HR, Legal/DPO, BI & Operations.'
+      );
+    }
+  }
+
   if (window.location.hash) {
-    const hash = window.location.hash.replace('#', '');
+    const hash = window.location.hash.replace('#', '').replace(/^tab-/, '');
     if (document.getElementById(`tab-${hash}`)) {
       switchTab(hash);
+    } else if (isAllMode) {
+      switchTab('all-depts');
     }
+  } else if (isAllMode) {
+    switchTab('all-depts');
   }
 
   // ─── 3. Interactive AI Agent n8n Error Simulator ─────────────────
